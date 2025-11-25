@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="number" id="inp1">
+    <input type="number" id="inp2">
+    <button onclick="generatMe()">Generate</button>
+    <div id="showAll"></div>
+</body>
+
+</html>
+<script>
+    function generatMe() {
+        const inp1 = document.getElementById('inp1')
+        const inp2 = document.getElementById('inp2')
+        const showAll = document.getElementById('showAll')
+
+        let inpEl1 = inp1.value.trim()
+        let inpEl2 = inp2.value.trim()
+
+        if (inpEl1 === "" || inpEl2 === "") {
+            alert('Input a value')
+        }
+
+        inpEl1 = Number(inpEl1)
+        inpEl2 = Number(inpEl2)
+
+        if (inpEl1 < 2 || inpEl2 > 15 || inpEl1 > inpEl2) {
+            alert('input a number between 2 and 15')
+            
+        }
+
+        showAll.innerHTML = ""
+
+        for (let index = inpEl1; index <= inpEl2; index++) {
+            showAll.innerHTML += `<h2>${index} multiply</h2>`;
+        for (let i = 1; i <= 12; i++) {
+        showAll.innerHTML += `<p>${index} x ${i} = ${index * i}</p>`;
+        }
+    }
+    }
+</script>
